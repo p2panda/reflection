@@ -69,6 +69,21 @@
   </recommends>
 
   <releases>
+    <release version="0.6" date="2026-12-09">
+      <description translate="no">
+        <p>Fix race conditions which would eat your data and small improvements.</p>
+        <ul>
+          <li>Improve how document titles are parsed in list</li>
+          <li>Fix issues where races between front- and backend would lose data</li>
+          <li>Fix network icon rendering glitch</li>
+          <li>Fix enabling or disabling redo option</li>
+          <li>Only show online status of authors per document</li>
+          <li>Fix unsubscribing from networking stream when leaving document</li>
+          <li>Update to GNOME 51</li>
+        </ul>
+      </description>
+    </release>
+
     <release version="0.5" date="2026-08-24">
       <description translate="no">
         <p>Fix some minor issues and improve cursor visuals.</p>
