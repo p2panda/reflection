@@ -458,6 +458,7 @@ where
         while let Some(message) = ephemeral_rx.next().await {
             match message.body() {
                 EphemeralMessage::Application(bytes) => {
+                    author_tracker_clone.ping(message.author()).await;
                     subscribable_topic_clone.ephemeral_bytes_received(
                         message.author(),
                         message.timestamp(),

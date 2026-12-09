@@ -110,12 +110,15 @@ impl<T: TopicSubscription> AuthorTracker<T> {
         self.send(AuthorTrackerMessage::Ping).await;
     }
 
-    async fn ping(&self, author: VerifyingKey) {
+    pub async fn ping(&self, author: VerifyingKey) {
         let old = self.last_ping.lock().await.insert(author, Instant::now());
 
-        // If this is a new author emit author join
         if old.is_none() {
             self.subscribable_topic.author_joined(author);
+
+            // Our hello might have been lost (for example when it was send before we had any
+            // neighbours), make sure the new author learns about us as well.
+            self.send(AuthorTrackerMessage::Ping).await;
         }
         self.set_last_seen(author).await;
     }
